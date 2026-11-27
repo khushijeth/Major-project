@@ -8,17 +8,17 @@ This project implements a complete cryptocurrency analysis platform with data ac
 
 ### Three Milestones:
 
-1. **Milestone 1: Data Acquisition (Week 1-2)**
+1. **Milestone 1: Data Acquisition**
    - Fetch crypto data from CoinGecko API
    - Store in CSV/Parquet format
    - Basic preprocessing and validation
 
-2. **Milestone 2: Data Processing (Week 3-4)**
+2. **Milestone 2: Data Processing**
    - Calculate financial metrics (returns, volatility, Sharpe, Beta)
    - Generate comprehensive metrics table
    - Rolling window analysis
 
-3. **Milestone 3: Dashboard (Week 5-6)**
+3. **Milestone 3: Dashboard**
    - Interactive Streamlit dashboard
    - Plotly visualizations
    - Risk-return analysis
