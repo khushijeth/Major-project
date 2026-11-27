@@ -277,55 +277,55 @@ class ReportGenerator:
         return html
     
     
-def _generate_recommendations_section(self) -> str:
-    """Generate recommendations section."""
+    def _generate_recommendations_section(self) -> str:
+        """Generate recommendations section."""
 
-    if self.risk_df is None or len(self.risk_df) == 0:
-        return ""
+        if self.risk_df is None or len(self.risk_df) == 0:
+            return ""
 
-    html = "<div class='section'><h2>💡 Investment Recommendations</h2>"
+        html = "<div class='section'><h2>💡 Investment Recommendations</h2>"
 
-    for _, row in self.risk_df.iterrows():
-        html += f"<div><h3>{row['Cryptocurrency']}</h3>"
+        for _, row in self.risk_df.iterrows():
+            html += f"<div><h3>{row['Cryptocurrency']}</h3>"
 
-        recs = row.get('Recommendations')
+            recs = row.get('Recommendations')
 
-        # Handle different data types safely
-        if isinstance(recs, str):
-            if recs.strip():
-                recommendations = recs.split(';')
+            # Handle different data types safely
+            if isinstance(recs, str):
+                if recs.strip():
+                    recommendations = recs.split(';')
+                else:
+                    recommendations = []
+
+            elif isinstance(recs, (list, tuple, np.ndarray, pd.Series)):
+                recommendations = list(recs)
+
+            elif recs is None:
+                recommendations = []
+
+            elif np.isscalar(recs) and pd.notna(recs):
+                recommendations = [str(recs)]
+
             else:
                 recommendations = []
 
-        elif isinstance(recs, (list, tuple, np.ndarray, pd.Series)):
-            recommendations = list(recs)
+            # Display recommendations
+            if recommendations:
+                html += "<ul>"
 
-        elif recs is None:
-            recommendations = []
+                for rec in recommendations:
+                    if pd.notna(rec) and str(rec).strip():
+                        html += f"<li>{str(rec).strip()}</li>"
 
-        elif np.isscalar(recs) and pd.notna(recs):
-            recommendations = [str(recs)]
+                html += "</ul>"
+            else:
+                html += "<p>No recommendations available.</p>"
 
-        else:
-            recommendations = []
-
-        # Display recommendations
-        if recommendations:
-            html += "<ul>"
-
-            for rec in recommendations:
-                if pd.notna(rec) and str(rec).strip():
-                    html += f"<li>{str(rec).strip()}</li>"
-
-            html += "</ul>"
-        else:
-            html += "<p>No recommendations available.</p>"
+            html += "</div>"
 
         html += "</div>"
 
-    html += "</div>"
-
-    return html
+        return html
 
     
     def generate_comparison_chart_image(self) -> str:
